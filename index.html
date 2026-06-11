@@ -1,0 +1,1435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expertboxd | The Cinema Platform</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#2c3440">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <link rel="apple-touch-icon" href="icon.png">
+    <link rel="icon" type="image/png" href="icon.png">
+    <style>
+        :root {
+            --lb-bg: #14181c;
+            --lb-card: #1b2228;
+            --lb-header: #2c3440;
+            --lb-orange: #ff8000;
+            --lb-green: #00e054;
+            --lb-blue: #40bcf4;
+            --lb-text: #99aabb;
+            --white: #ffffff;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--lb-bg);
+            color: var(--white);
+            line-height: 1.5;
+            overflow-x: hidden;
+        }
+
+        nav {
+            background-color: var(--lb-header);
+            padding: 15px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .nav-brand { font-size: 24px; font-weight: 800; letter-spacing: -1.2px; cursor: pointer; color: white; }
+        .nav-brand span:nth-child(1) { color: var(--lb-orange); }
+        .nav-brand span:nth-child(2) { color: var(--lb-green); }
+        .nav-brand span:nth-child(3) { color: var(--lb-blue); }
+
+        .nav-links { display: flex; gap: 25px; }
+        .nav-links a { color: var(--lb-text); text-decoration: none; font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; }
+        .nav-links a:hover, .nav-links a.active { color: var(--white); }
+
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 40px; }
+
+        .hero {
+            padding: 80px 20px 40px;
+            text-align: center;
+            background: linear-gradient(to bottom, transparent, var(--lb-bg)), 
+                        url('https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?q=80&w=2070&auto=format&fit=crop') center/cover;
+            border-bottom: 1px solid rgba(255,255,255,0.03);
+            margin-top: -60px;
+        }
+        .hero h1 { font-size: 48px; font-weight: 800; letter-spacing: -2px; margin-bottom: 8px; }
+        .hero p { color: var(--lb-text); font-size: 16px; }
+
+        .expert-panel {
+            background-color: var(--lb-card);
+            border-radius: 8px;
+            padding: 30px;
+            margin-top: -40px;
+            margin-bottom: 40px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)) 180px;
+            gap: 15px;
+            border: 1px solid rgba(255,255,255,0.05);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        .field label { 
+            font-size: 10px; 
+            text-transform: uppercase; 
+            letter-spacing: 1.5px; 
+            color: var(--lb-text); 
+            margin-bottom: 8px; 
+            font-weight: 700; 
+            display: block; 
+        }
+
+        select {
+            width: 100%;
+            background-color: #2c3440; 
+            border: 1px solid #455567; 
+            color: #fff;
+            padding: 10px; 
+            border-radius: 4px; 
+            outline: none; 
+            cursor: pointer; 
+            font-size: 13px;
+        }
+
+        .btn-action {
+            background-color: var(--lb-green); 
+            color: #000; 
+            border: none; 
+            padding: 15px;
+            border-radius: 4px; 
+            font-weight: 800; 
+            text-transform: uppercase; 
+            letter-spacing: 1px;
+            cursor: pointer; 
+            transition: 0.2s;
+        }
+        .btn-action:hover { 
+            background-color: #00ff62; 
+            transform: translateY(-1px); 
+        }
+
+        .section-header { font-size: 18px; font-weight: 700; margin-bottom: 25px; border-bottom: 1px solid #2c3440; padding-bottom: 10px; color: var(--lb-text); text-transform: uppercase; letter-spacing: 1.5px; }
+
+        .movie-grid { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); 
+            gap: 25px; 
+            margin-bottom: 80px; 
+        }
+
+        .movie-card { 
+            position: relative; 
+            cursor: pointer; 
+            transition: transform 0.2s;
+        }
+
+        .movie-card:hover { 
+            transform: scale(1.05);
+        }
+
+        .movie-card img {  
+            width: 100% !important;
+            height: 100% !important;
+            position: absolute;
+            top: 0;
+            left: 0;
+            display: block;
+            object-fit: cover;
+            border-radius: 4px;
+        }
+
+        .img-container {
+            position: relative;
+            width: 100%;
+            padding-bottom: 150%; /* 2:3 Aspect Ratio */
+            background: #14181c;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .card-info { 
+            margin-top: 10px;
+        }
+
+        .movie-title { 
+            font-weight: 700; 
+            color: #fff; 
+            display: block; 
+            white-space: nowrap; 
+            overflow: hidden; 
+            text-overflow: ellipsis; 
+            font-size: 13px;
+        }
+
+        .movie-rating { 
+            color: var(--lb-green); 
+            font-weight: 800; 
+            font-size: 12px;
+            margin-top: 2px;
+        }
+
+        .match-tag { 
+            position: absolute; 
+            top: 10px; 
+            right: 10px; 
+            background: var(--lb-orange); 
+            color: white; 
+            font-size: 9px; 
+            font-weight: 800; 
+            padding: 3px 6px; 
+            border-radius: 3px; 
+            z-index: 2;
+        }
+
+        /* Modal */
+        .modal { 
+            display: none; 
+            position: fixed; 
+            top: 0; 
+            left: 0;  
+            width: 100%;
+            height: 100%; 
+            background: rgba(0,0,0,0.85); 
+            z-index: 2000; 
+            backdrop-filter: blur(10px); 
+            justify-content: center;
+            align-items: center;
+        }
+        .modal-content {
+            max-width: 900px; 
+            width: 90%;
+            display: grid; 
+            grid-template-columns: 320px 1fr; 
+            gap: 40px; 
+            padding: 40px;
+            background-color: #2c3440; 
+            border-radius: 12px; 
+            border: 1px solid #333; 
+            position: relative;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+        }
+        .video-modal-content {
+            max-width: 900px;
+            width: 90%;
+            background: black;
+            padding: 0;
+            border-radius: 12px;
+            overflow: hidden;
+            position: relative;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.8);
+        }
+        .close { position: absolute; right: 25px; top: 15px; font-size: 30px; cursor: pointer; color: var(--lb-text); }
+        .modal-title { font-size: 32px; font-weight: 800; margin-bottom: 10px; }
+        .modal-meta { color: var(--lb-green); font-weight: 700; margin-bottom: 20px; font-size: 14px; }
+        .modal-overview { color: var(--lb-text); line-height: 1.6; font-size: 15px; margin-bottom: 25px; }
+
+        .btn-trailer { display: inline-block; background: #ff0000; color: #fff; padding: 12px 25px; border-radius: 4px; text-decoration: none; font-weight: 800; }
+        #loader { display: none; text-align: center; padding: 50px; color: var(--lb-blue); font-weight: 800; }
+        /* Chatbox Styles */
+        .chat-widget {
+            position: fixed;
+            bottom: 40px;
+            right: 40px;
+            z-index: 3000;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        .chat-btn {
+            width: 60px;
+            height: 60px;
+            border-radius: 30px;
+            background: linear-gradient(135deg, var(--lb-orange), var(--lb-green));
+            box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+            outline: none;
+        }
+
+        .chat-btn:hover {
+            transform: scale(1.1) rotate(10deg);
+            box-shadow: 0 6px 25px rgba(0,0,0,0.6);
+        }
+
+        .chat-btn svg {
+            width: 28px;
+            height: 28px;
+            fill: white;
+        }
+
+        .chat-window {
+            position: absolute;
+            bottom: 90px;
+            right: 0;
+            width: 380px;
+            height: 600px;
+            max-height: calc(100vh - 150px);
+            background: rgba(20, 24, 28, 0.98);
+            backdrop-filter: blur(25px);
+            border: 1px solid rgba(255,255,255,0.15);
+            border-radius: 24px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.8);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            transform: translateY(30px) scale(0.9);
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.4s cubic-bezier(0.19, 1, 0.22, 1);
+        }
+
+        .chat-window.active {
+            transform: translateY(0) scale(1);
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .chat-header {
+            padding: 12px 20px;
+            background: #1b2228;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            display: grid;
+            grid-template-columns: 1fr auto;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .chat-header h3 {
+            font-size: 15px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: white;
+        }
+
+        .chat-header h3 i {
+            color: var(--lb-orange);
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            justify-self: end;
+        }
+
+        .chat-action-btn {
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,255,255,0.1);
+            color: var(--white);
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            padding: 0;
+            margin: 0;
+            box-sizing: border-box;
+        }
+
+        .chat-action-btn:hover {
+            background: rgba(255,255,255,0.05);
+            color: white;
+        }
+
+        .chat-action-btn.chat-btn-restart:hover {
+            color: var(--lb-green);
+        }
+
+        .chat-action-btn.chat-btn-close:hover {
+            color: #ff4b2b;
+        }
+
+        .chat-body {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            scroll-behavior: smooth;
+        }
+
+        .message {
+            max-width: 85%;
+            padding: 14px 18px;
+            border-radius: 18px;
+            font-size: 14.5px;
+            line-height: 1.5;
+            animation: fadeIn 0.4s cubic-bezier(0.23, 1, 0.32, 1) forwards;
+            position: relative;
+        }
+
+        .message.bot {
+            background: linear-gradient(135deg, rgba(255,255,255,0.1), rgba(255,255,255,0.05));
+            color: var(--white);
+            border-bottom-left-radius: 4px;
+            align-self: flex-start;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .message.user {
+            background: linear-gradient(135deg, var(--lb-orange), #e67300);
+            color: white;
+            border-bottom-right-radius: 4px;
+            align-self: flex-end;
+            box-shadow: 0 4px 15px rgba(255, 128, 0, 0.3);
+        }
+
+        .chat-options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 10px;
+            animation: fadeIn 0.5s ease 0.3s forwards;
+            opacity: 0;
+        }
+
+        .option-btn {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            color: var(--lb-text);
+            padding: 10px 18px;
+            border-radius: 25px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        .option-btn:hover {
+            background: var(--lb-green);
+            color: #000;
+            border-color: var(--lb-green);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 224, 84, 0.3);
+        }
+
+        .chat-footer {
+            padding: 15px 20px;
+            background: rgba(44, 52, 64, 0.5);
+            border-top: 1px solid rgba(255,255,255,0.05);
+            display: flex;
+            gap: 10px;
+        }
+
+        .chat-input {
+            flex: 1;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 20px;
+            padding: 10px 15px;
+            color: white;
+            font-size: 14px;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        .chat-input:focus {
+            border-color: var(--lb-blue);
+            background: rgba(255,255,255,0.1);
+        }
+
+        .chat-send {
+            background: var(--lb-blue);
+            color: white;
+            border: none;
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .chat-send:hover {
+            transform: scale(1.1);
+            background: #2980b9;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Typing Indicator */
+        .typing-indicator {
+            display: flex;
+            gap: 5px;
+            padding: 15px 20px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 18px;
+            border-bottom-left-radius: 4px;
+            width: fit-content;
+            align-self: flex-start;
+            margin-bottom: 10px;
+        }
+
+        .typing-indicator span {
+            width: 8px;
+            height: 8px;
+            background: var(--lb-text);
+            border-radius: 50%;
+            animation: typing 1s infinite alternate;
+        }
+
+        .typing-indicator span:nth-child(2) { animation-delay: 0.2s; }
+        .typing-indicator span:nth-child(3) { animation-delay: 0.4s; }
+
+        @keyframes typing {
+            from { opacity: 0.3; transform: translateY(0); }
+            to { opacity: 1; transform: translateY(-5px); }
+        }
+        /* Search Bar Styles */
+        .search-container {
+            position: relative;
+            display: flex;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 5px 15px;
+            width: 300px;
+            transition: all 0.3s ease;
+        }
+
+        .search-container:focus-within {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: var(--lb-blue);
+            box-shadow: 0 0 15px rgba(64, 188, 244, 0.3);
+            width: 350px;
+        }
+
+        .search-icon {
+            color: var(--lb-text);
+            font-size: 14px;
+            margin-right: 10px;
+        }
+
+        .search-container input {
+            background: transparent;
+            border: none;
+            color: white;
+            font-family: inherit;
+            font-size: 14px;
+            outline: none;
+            
+        }
+
+        .search-container input::placeholder {
+            color: var(--lb-text);
+            opacity: 0.6;
+        }
+
+        /* Responsive Design */
+        .hamburger {
+            display: none;
+            cursor: pointer;
+            width: 30px;
+            height: 20px;
+            position: relative;
+            z-index: 2001;
+        }
+
+        .hamburger span {
+            display: block;
+            position: absolute;
+            height: 3px;
+            
+            background: var(--white);
+            border-radius: 9px;
+            opacity: 1;
+            left: 0;
+            transform: rotate(0deg);
+            transition: .25s ease-in-out;
+        }
+
+        .hamburger span:nth-child(1) { top: 0px; }
+        .hamburger span:nth-child(2) { top: 10px; }
+        .hamburger span:nth-child(3) { top: 20px; }
+
+        .hamburger.open span:nth-child(1) { top: 10px; transform: rotate(135deg); }
+        .hamburger.open span:nth-child(2) { opacity: 0; left: -60px; }
+        .hamburger.open span:nth-child(3) { top: 10px; transform: rotate(-135deg); }
+
+        #installBtn, .install-btn-mobile {
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.6; }
+            100% { opacity: 1; }
+        }
+
+        .mobile-menu {
+            display: flex;
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 80%;
+            height: 100vh;
+            background: var(--lb-header);
+            padding: 100px 40px;
+            z-index: 2000;
+            flex-direction: column;
+            gap: 25px;
+            transition: 0.4s cubic-bezier(0.19, 1, 0.22, 1);
+            box-shadow: -10px 0 30px rgba(0,0,0,0.5);
+        }
+
+        .mobile-menu.active {
+            right: 0;
+        }
+
+        .mobile-menu a {
+            color: var(--white);
+            text-decoration: none;
+            font-size: 20px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        @media (max-width: 900px) {
+            .nav-links { display: none; }
+            .hamburger { display: block; }
+            .search-container { width: 200px; }
+            .search-container:focus-within { width: 250px; }
+            .hero h1 { font-size: 32px; }
+            .modal-content {
+                grid-template-columns: 1fr;
+                margin: 0;
+                border-radius: 0;
+                height: 100vh;
+                overflow-y: auto;
+            }
+            .modal-content img { max-width: 200px; margin: 0 auto; }
+        }
+
+        @media (max-width: 600px) {
+            nav { padding: 15px 20px; }
+            .search-container { display: none; } /* Hide search on very small screens or make it a button */
+            .expert-panel {
+                grid-template-columns: 1fr;
+                padding: 20px;
+            }
+            .btn-action {
+                
+            }
+            .expert-panel .field:last-child { grid-column: auto; }
+            .hero { padding: 60px 20px 30px; }
+            .container { padding: 0 20px; }
+            .chat-window {
+                position: fixed;
+                width: 100vw;
+                height: 100vh;
+                top: 0;
+                left: 0;
+                bottom: 0;
+                right: 0;
+                border-radius: 0;
+                z-index: 4000;
+            }
+            .chat-body { padding: 15px; }
+            .message { max-width: 90%; }
+            .chat-widget { bottom: 0; right: 0; position: static; }
+            .chat-btn { bottom: 20px; right: 20px; position: fixed; z-index: 4001; }
+        }
+    </style>
+</head>
+<body>
+
+<nav>
+    <div class="nav-brand" onclick="window.location.reload()">
+        <span>●</span><span>●</span><span>●</span> EXPERTBOXD
+    </div>
+    
+    <div class="search-container">
+        <i class="fa-solid fa-magnifying-glass search-icon"></i>
+        <input type="text" id="searchInput" placeholder="Search movies or series..." oninput="debounceSearch()">
+    </div>
+
+    <div class="nav-links">
+        <a href="#" class="active" onclick="showSection('trending')">Trending Now</a>
+        <a href="#" onclick="showSection('top_rated')">Top Rated</a>
+        <a href="#" onclick="showSection('movie')">Movies</a>
+        <a href="#" onclick="showSection('tv')">Series</a>
+        <a href="#" id="installBtn" style="display: none; color: var(--lb-green);"><i class="fa-solid fa-download"></i> Install App</a>
+    </div>
+
+    <div class="hamburger" id="hamburgerBtn" onclick="toggleMobileMenu()">
+        <span></span>
+        <span></span>
+        <span></span>
+    </div>
+    
+    <div class="mobile-menu" id="mobileMenu">
+        <a href="#" class="active" onclick="showSection('trending'); toggleMobileMenu()">Trending Now</a>
+        <a href="#" onclick="showSection('top_rated'); toggleMobileMenu()">Top Rated</a>
+        <a href="#" onclick="showSection('movie'); toggleMobileMenu()">Movies</a>
+        <a href="#" onclick="showSection('tv'); toggleMobileMenu()">Series</a>
+        <a href="#" class="install-btn-mobile" id="installBtnMobile" style="display: none; color: var(--lb-green); border-top: 1px solid rgba(255,255,255,0.1); padding-top: 15px; margin-top: 10px;"><i class="fa-solid fa-download"></i> Install App</a>
+    </div>
+</nav>
+
+<section class="hero">
+    <h1>Your Personal Expert</h1>
+    <p>Cinema discovery powered by advanced rule-based AI.</p>
+</section>
+
+<div class="container">
+    <section class="expert-panel">
+        <div class="field">
+            <label>Current Mood</label>
+            <select id="mood">
+                <option value="Happy">Happy</option>
+                <option value="Thoughtful">Thoughtful</option>
+                <option value="Scared">Scared</option>
+                <option value="Excited">Excited</option>
+                <option value="Sad">Sad</option>
+            </select>
+        </div>
+        <div class="field">
+            <label>Energy Level</label>
+            <select id="energy">
+                <option value="low">Low Energy (Relaxing)</option>
+                <option value="medium">Medium Energy (Balanced)</option>
+                <option value="high">High Energy (Intense)</option>
+            </select>
+        </div>
+        <div class="field">
+            <label>Genre</label>
+            <select id="genre">
+                <option value="28">Action</option>
+                <option value="878">Sci-Fi</option>
+                <option value="35">Comedy</option>
+                <option value="27">Horror</option>
+                <option value="18">Drama</option>
+                <option value="16">Animation</option>
+            </select>
+        </div>
+        <div class="field">
+            <label>Format</label>
+            <select id="type">
+                <option value="movie">Movies</option>
+                <option value="tv">Series</option>
+            </select>
+        </div>
+        <div class="field">
+            <label>Duration</label>
+            <select id="duration">
+                <option value="short">Short</option>
+                <option value="medium">Medium</option>
+                <option value="long">Long</option>
+            </select>
+        </div>
+        <button class="btn-action" onclick="runExpertSearch()">Analyze & Find</button>
+    </section>
+
+    <div id="loader">CONSULTING EXPERT ENGINE...</div>
+    <div id="content-area">
+        <h2 class="section-header" id="display-title">Trending Now</h2>
+        <div class="movie-grid" id="main-grid"></div>
+    </div>
+</div>
+
+<div id="movieModal" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="closeModal()">&times;</span>
+        <div class="img-container" style="border-radius: 8px; overflow: hidden;">
+            <img id="modal-img" src="" style="width:100% !important; height:100% !important; position:absolute; top:0; left:0; object-fit:cover;">
+        </div>
+        <div>
+            <h2 id="modal-title" class="modal-title"></h2>
+            <div id="modal-meta" class="modal-meta"></div>
+            <p id="modal-overview" class="modal-overview"></p>
+            <button id="modal-trailer" class="btn-trailer" style="display:none; border:none; cursor:pointer;" onclick="playTrailer()">▶ Watch Trailer</button>
+        </div>
+    </div>
+</div>
+
+<div id="videoModal" class="modal" style="display:none; z-index: 4000;">
+    <div class="video-modal-content">
+        <span class="close" onclick="closeVideoModal()" style="position: absolute; right: 15px; top: 10px; z-index: 10; font-size: 30px; color: white; cursor: pointer;">&times;</span>
+        <div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden;">
+            <iframe id="trailer-iframe" src="" style="position: absolute; top:0; left: 0; width: 100%; height: 100%;" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+        </div>
+    </div>
+</div>
+
+    <!-- Chatbox Widget -->
+    <div class="chat-widget">
+        <button class="chat-btn" onclick="toggleChat()" aria-label="Open Chat">
+            <svg viewBox="0 0 24 24">
+                <path d="M20,2H4A2,2 0 0,0 2,4V22L6,18H20A2,2 0 0,0 22,16V4A2,2 0 0,0 20,2M20,16H5.17L4,17.17V4H20V16Z"/>
+            </svg>
+        </button>
+        <div class="chat-window" id="chatWindow">
+            <div class="chat-header">
+                <h3><i class="fa-solid fa-robot"></i> AI Assistant</h3>
+                <div class="header-actions">
+                    <button class="chat-action-btn chat-btn-restart" onclick="startConversation()" title="Restart Chat">
+                        <i class="fa-solid fa-arrows-rotate"></i>
+                    </button>
+                    <button class="chat-action-btn chat-btn-close" onclick="toggleChat()" title="Close Chat">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="chat-body" id="chatBody">
+                <!-- Messages will be inserted here -->
+            </div>
+            <div class="chat-footer">
+                <input type="text" id="chatInput" class="chat-input" placeholder="Type a keyword..." onkeypress="if(event.key === 'Enter') handleChatInput()">
+                <button class="chat-send" onclick="handleChatInput()"><i class="fa-solid fa-paper-plane"></i></button>
+            </div>
+        </div>
+    </div>
+
+<script>
+    const API_KEY = '29027ac51757745d65565ecc4c9b984e';
+    window.onload = () => showSection('trending');
+
+    let searchTimeout;
+    function debounceSearch() {
+        clearTimeout(searchTimeout);
+        searchTimeout = setTimeout(() => {
+            performSearch();
+        }, 500);
+    }
+
+    async function performSearch() {
+        const query = document.getElementById('searchInput').value.trim();
+        const grid = document.getElementById('main-grid');
+        const title = document.getElementById('display-title');
+        const loader = document.getElementById('loader');
+
+        if (query.length < 2) {
+            if (query.length === 0) showSection('trending');
+            return;
+        }
+
+        grid.innerHTML = '';
+        loader.style.display = 'block';
+        title.innerText = `Search Results for "${query}"`;
+
+        const url = `https://api.themoviedb.org/3/search/multi?api_key=${API_KEY}&query=${encodeURIComponent(query)}`;
+        
+        try {
+            const response = await fetch(url);
+            const data = await response.json();
+            loader.style.display = 'none';
+            
+            const filteredResults = data.results.filter(item => item.media_type === 'movie' || item.media_type === 'tv');
+            
+            if (filteredResults.length === 0) {
+                grid.innerHTML = '<div style="grid-column: 1/-1; text-align: center; color: var(--lb-text); padding: 40px;">No results found. Try a different search term.</div>';
+            } else {
+                renderResults(filteredResults, 'movie', false);
+            }
+        } catch (e) {
+            loader.style.display = 'none';
+        }
+    }
+
+    async function showSection(section) {
+        const grid = document.getElementById('main-grid');
+        const title = document.getElementById('display-title');
+        const loader = document.getElementById('loader');
+        grid.innerHTML = '';
+        loader.style.display = 'block';
+        
+        let results = [];
+        let type = 'movie';
+
+        if (section === 'trending') {
+            const data = await fetch(`https://api.themoviedb.org/3/trending/all/week?api_key=${API_KEY}`).then(res => res.json());
+            results = data.results;
+            title.innerText = 'Trending Now';
+        } else if (section === 'top_rated') {
+            const [movies, series] = await Promise.all([
+                fetch(`https://api.themoviedb.org/3/movie/top_rated?api_key=${API_KEY}`).then(res => res.json()),
+                fetch(`https://api.themoviedb.org/3/tv/top_rated?api_key=${API_KEY}`).then(res => res.json())
+            ]);
+            results = [...movies.results, ...series.results].sort((a, b) => b.vote_average - a.vote_average);
+            title.innerText = 'Top Rated (Movies & Series)';
+        } else if (section === 'movie') {
+            const data = await fetch(`https://api.themoviedb.org/3/movie/top_rated?api_key=${API_KEY}`).then(res => res.json());
+            results = data.results;
+            title.innerText = 'Top Rated Movies';
+            type = 'movie';
+        } else if (section === 'tv') {
+            const data = await fetch(`https://api.themoviedb.org/3/tv/top_rated?api_key=${API_KEY}`).then(res => res.json());
+            results = data.results;
+            title.innerText = 'Top Rated Series';
+            type = 'tv';
+        }
+
+        loader.style.display = 'none';
+        renderResults(results, type, false);
+    }
+
+    async function runExpertSearch() {
+        const mood = document.getElementById('mood').value;
+        const energy = document.getElementById('energy').value;
+        const genre = document.getElementById('genre').value;
+        const type = document.getElementById('type').value;
+        const duration = document.getElementById('duration').value;
+        const grid = document.getElementById('main-grid');
+        const title = document.getElementById('display-title');
+        const loader = document.getElementById('loader');
+
+        grid.innerHTML = '';
+        loader.style.display = 'block';
+        title.innerText = 'Recommended for You';
+
+        // --- EXPERT RULE ENGINE SETTINGS ---
+        let sortParam = 'popularity.desc';
+        let minRating = 6.0;
+        let minVotes = 500;
+        let synergyGenres = genre;
+        let dateFilter = '';
+
+        // Map Movie Genre IDs to TV Genre IDs if applicable
+        if (type === 'tv') {
+            if (genre === '28') synergyGenres = '10759'; // Action & Adventure
+            else if (genre === '878') synergyGenres = '10765'; // Sci-Fi & Fantasy
+            else if (genre === '27') synergyGenres = '9648'; // Mystery as fallback for Horror
+            
+            // Reduce vote count floor for TV shows
+            minVotes = 50;
+        }
+
+        // 1. Mood-Specific Logic
+        if (mood === 'Thoughtful' || mood === 'Sad') {
+            minRating = 7.4;
+            minVotes = type === 'tv' ? 30 : 300;
+            synergyGenres += ',18'; // Drama
+        } else if (mood === 'Happy') {
+            synergyGenres += ',35'; // Comedy
+            minRating = 6.6;
+        } else if (mood === 'Scared') {
+            synergyGenres += type === 'tv' ? ',9648' : ',53'; // Mystery for TV, Thriller for Movie
+            minRating = 6.4;
+        } else if (mood === 'Excited') {
+            synergyGenres += type === 'tv' ? ',10759' : ',28'; // Action & Adventure for TV
+            minVotes = type === 'tv' ? 100 : 1000;
+        }
+
+        // 2. Energy-Based Rule Refinement
+        if (energy === 'low') {
+            minRating += 0.4;
+            sortParam = 'vote_average.desc';
+            minVotes = type === 'tv' ? 20 : 200;
+        } else if (energy === 'high') {
+            dateFilter = type === 'movie' ? '&primary_release_date.gte=2005-01-01' : '&first_air_date.gte=2005-01-01';
+            sortParam = 'popularity.desc';
+            minVotes = type === 'tv' ? 150 : 1500;
+        }
+
+        // 3. Duration Logic
+        let runtimeFilter = '';
+        if (type === 'movie') {
+            if (duration === 'short') runtimeFilter = '&with_runtime.lte=95';
+            else if (duration === 'medium') runtimeFilter = '&with_runtime.gte=95&with_runtime.lte=140';
+            else runtimeFilter = '&with_runtime.gte=140';
+        }
+
+        const url = `https://api.themoviedb.org/3/discover/${type}?api_key=${API_KEY}&with_genres=${synergyGenres}${runtimeFilter}${dateFilter}&vote_average.gte=${minRating}&vote_count.gte=${minVotes}&sort_by=${sortParam}`;
+        
+        try {
+            const response = await fetch(url);
+            const data = await response.json();
+            loader.style.display = 'none';
+            
+            // Expert System Fallback: If strict logic yields 0, relax the constraints
+            if (!data.results || data.results.length === 0) {
+                // Use OR logic between selected genre and mood synergies
+                const fallbackGenres = synergyGenres.replace(/,/g, '|');
+                const fallbackVotes = type === 'tv' ? 20 : 200;
+                
+                // Try with OR logic first
+                const fallbackUrl = `https://api.themoviedb.org/3/discover/${type}?api_key=${API_KEY}&with_genres=${fallbackGenres}&sort_by=popularity.desc&vote_count.gte=${fallbackVotes}`;
+                let fallbackData = await fetch(fallbackUrl).then(res => res.json());
+                
+                // If still 0, drop synergies completely and use only the base mapped genre
+                if (!fallbackData.results || fallbackData.results.length === 0) {
+                    let baseGenre = genre;
+                    if (type === 'tv') {
+                        if (genre === '28') baseGenre = '10759';
+                        else if (genre === '878') baseGenre = '10765';
+                        else if (genre === '27') baseGenre = '9648';
+                    }
+                    const lastResortUrl = `https://api.themoviedb.org/3/discover/${type}?api_key=${API_KEY}&with_genres=${baseGenre}&sort_by=popularity.desc&vote_count.gte=10`;
+                    fallbackData = await fetch(lastResortUrl).then(res => res.json());
+                }
+                
+                renderResults(fallbackData.results, type, true);
+                return fallbackData.results ? fallbackData.results[0] : null;
+            } else {
+                renderResults(data.results, type, true);
+                return data.results ? data.results[0] : null;
+            }
+        } catch (e) {
+            loader.style.display = 'none';
+        }
+    }
+
+    function renderResults(results, type, isExpert) {
+        const grid = document.getElementById('main-grid');
+        results.slice(0, 18).forEach(item => {
+            const card = document.createElement('div');
+            card.className = 'movie-card';
+            card.onclick = () => openDetails(item.id, item.media_type || type);
+            const poster = item.poster_path ? 'https://image.tmdb.org/t/p/w500'+item.poster_path : 'https://via.placeholder.com/300x450';
+            card.innerHTML = `<div class="img-container"><img src="${poster}"></div>${isExpert ? `<div class="match-tag">${Math.round(85 + Math.random() * 14)}% Match</div>` : ''}<div class="card-info"><span class="movie-title">${item.title || item.name}</span><div class="movie-rating">★ ${item.vote_average.toFixed(1)}</div></div>`;
+            grid.appendChild(card);
+        });
+    }
+
+    async function openDetails(id, type) {
+        const modal = document.getElementById('movieModal');
+        const detailUrl = `https://api.themoviedb.org/3/${type}/${id}?api_key=${API_KEY}&append_to_response=videos`;
+        try {
+            const data = await fetch(detailUrl).then(res => res.json());
+            document.getElementById('modal-img').src = `https://image.tmdb.org/t/p/w500${data.poster_path}`;
+            document.getElementById('modal-title').innerText = data.title || data.name;
+            document.getElementById('modal-meta').innerText = `★ ${data.vote_average.toFixed(1)} | ${data.release_date || data.first_air_date}`;
+            document.getElementById('modal-overview').innerText = data.overview;
+            const trailer = data.videos?.results?.find(v => v.type === 'Trailer');
+            const btn = document.getElementById('modal-trailer');
+            if(trailer) {
+                currentTrailerKey = trailer.key;
+                btn.style.display = 'inline-block';
+            } else { 
+                currentTrailerKey = '';
+                btn.style.display = 'none'; 
+            }
+            modal.style.display = 'flex';
+        } catch (e) { }
+    }
+
+    let currentTrailerKey = '';
+    
+    function playTrailer() {
+        if (!currentTrailerKey) return;
+        const videoModal = document.getElementById('videoModal');
+        const iframe = document.getElementById('trailer-iframe');
+        iframe.src = `https://www.youtube.com/embed/${currentTrailerKey}?autoplay=1`;
+        videoModal.style.display = 'flex';
+    }
+
+    function closeVideoModal() {
+        const videoModal = document.getElementById('videoModal');
+        const iframe = document.getElementById('trailer-iframe');
+        iframe.src = ''; 
+        videoModal.style.display = 'none';
+    }
+
+    function closeModal() { 
+        document.getElementById('movieModal').style.display = 'none'; 
+        closeVideoModal(); // Close video if main modal is closed
+    }
+
+    // Chatbox Logic
+    let chatState = {
+        step: 0,
+        withWhom: '',
+        mood: '',
+        energy: '',
+        genre: '',
+        type: '',
+        era: '',
+        keywords: []
+    };
+
+    function toggleChat() {
+        const chatWindow = document.getElementById('chatWindow');
+        chatWindow.classList.toggle('active');
+        
+        if (chatWindow.classList.contains('active') && document.getElementById('chatBody').children.length === 0) {
+            startConversation();
+        }
+    }
+
+    const GENRE_MAP = {
+        'action': '28', 'sci-fi': '878', 'comedy': '35', 'horror': '27', 'drama': '18',
+        'animation': '16', 'romance': '10749', 'thriller': '53', 'mystery': '9648'
+    };
+
+    async function handleChatInput() {
+        const input = document.getElementById('chatInput');
+        const text = input.value.trim();
+        if (!text) return;
+
+        input.value = '';
+        addMessage('user', text);
+        
+        // Simple keyword extraction
+        const words = text.toLowerCase().split(' ');
+        words.forEach(word => {
+            if (GENRE_MAP[word]) chatState.genre = GENRE_MAP[word];
+            if (['movie', 'film'].includes(word)) chatState.type = 'movie';
+            if (['series', 'show', 'tv', 'dizi'].includes(word)) chatState.type = 'tv';
+            if (['mutlu', 'happy'].includes(word)) chatState.mood = 'Happy';
+            if (['sad', 'üzgün'].includes(word)) chatState.mood = 'Sad';
+        });
+
+        showTypingIndicator();
+        setTimeout(() => {
+            removeTypingIndicator();
+            processNextStep();
+        }, 1000);
+    }
+
+    function startConversation() {
+        const chatBody = document.getElementById('chatBody');
+        chatBody.innerHTML = '';
+        chatState = { step: 0, withWhom: '', mood: '', energy: '', genre: '', type: '', era: '', keywords: [] };
+        
+        processNextStep();
+    }
+
+    function processNextStep() {
+        chatState.step++;
+        
+        const chatBody = document.getElementById('chatBody');
+        const lastOptions = document.querySelector('.chat-options');
+        if (lastOptions) lastOptions.remove();
+
+        showTypingIndicator();
+        
+        setTimeout(() => {
+            removeTypingIndicator();
+            
+            switch(chatState.step) {
+                case 1:
+                    addMessage('bot', '<strong>Welcome to Expertboxd!</strong> 👋<br>I\'m not just a bot; I\'m your personal cinema curator. To find your perfect match, I need to know a few things.');
+                    setTimeout(() => {
+                        showTypingIndicator();
+                        setTimeout(() => {
+                            removeTypingIndicator();
+                            addMessage('bot', 'Who are you watching with tonight?');
+                            addOptions([
+                                { label: '🧘 Solo', value: 'solo' },
+                                { label: '👩‍❤️‍👨 Partner', value: 'partner' },
+                                { label: '👨‍👩‍👧‍👦 Family', value: 'family' },
+                                { label: '🍻 Friends', value: 'friends' }
+                            ], (v, l) => { chatState.withWhom = v; addMessage('user', l); processNextStep(); });
+                        }, 600);
+                    }, 800);
+                    break;
+                
+                case 2:
+                    addMessage('bot', `Great! A ${chatState.withWhom} session. How's the mood in the room?`);
+                    addOptions([
+                        { label: '😊 Happy', value: 'Happy' },
+                        { label: '🤔 Thoughtful', value: 'Thoughtful' },
+                        { label: '😱 Intense', value: 'Scared' },
+                        { label: '⚡ Excited', value: 'Excited' },
+                        { label: '😢 Melancholy', value: 'Sad' }
+                    ], (v, l) => { chatState.mood = v; addMessage('user', l); processNextStep(); });
+                    break;
+
+                case 3:
+                    addMessage('bot', 'How much energy do we have for this?');
+                    addOptions([
+                        { label: '☁️ Low (Relaxing)', value: 'low' },
+                        { label: '⚖️ Medium', value: 'medium' },
+                        { label: '🔥 High (Action)', value: 'high' }
+                    ], (v, l) => { chatState.energy = v; addMessage('user', l); processNextStep(); });
+                    break;
+
+                case 4:
+                    addMessage('bot', 'Are we feeling something modern or a classic?');
+                    addOptions([
+                        { label: '✨ Modern (Post-2010)', value: 'modern' },
+                        { label: '📻 Classic (Pre-2000)', value: 'classic' },
+                        { label: '🍿 Just New Releases', value: 'new' },
+                        { label: '🌍 Anything', value: 'any' }
+                    ], (v, l) => { chatState.era = v; addMessage('user', l); processNextStep(); });
+                    break;
+
+                case 5:
+                    if (!chatState.type) {
+                        addMessage('bot', 'Movie or Series?');
+                        addOptions([
+                            { label: '🎬 Movie', value: 'movie' },
+                            { label: '📺 Series', value: 'tv' }
+                        ], (v, l) => { chatState.type = v; addMessage('user', l); processNextStep(); });
+                    } else {
+                        processNextStep();
+                    }
+                    break;
+
+                case 6:
+                    if (!chatState.genre) {
+                        addMessage('bot', 'And finally, pick a "flavor":');
+                        const options = [
+                            { label: '💥 Action', value: '28' },
+                            { label: '🚀 Sci-Fi', value: '878' },
+                            { label: '😂 Comedy', value: '35' },
+                            { label: '👻 Horror', value: '27' },
+                            { label: '🎭 Drama', value: '18' },
+                            { label: '🎨 Animation', value: '16' }
+                        ];
+                        addOptions(options, (v, l) => { chatState.genre = v; addMessage('user', l); processNextStep(); });
+                    } else {
+                        processNextStep();
+                    }
+                    break;
+
+                case 7:
+                    finalizeRecommendation();
+                    break;
+            }
+        }, 800);
+    }
+
+    async function finalizeRecommendation() {
+        addMessage('bot', 'Perfect. Analyzing 1,000+ possibilities against your profile... 🧠');
+        showTypingIndicator();
+        
+        let releaseDateGte = '';
+        let releaseDateLte = '';
+        if (chatState.era === 'modern') releaseDateGte = '2010-01-01';
+        if (chatState.era === 'classic') releaseDateLte = '2000-01-01';
+        if (chatState.era === 'new') releaseDateGte = '2023-01-01';
+
+        const topResult = await runExpertSearchAdvanced(releaseDateGte, releaseDateLte);
+        
+        removeTypingIndicator();
+        if (topResult) {
+            addMessage('bot', 'I\'ve found a masterpiece that fits your criteria perfectly! 🎯');
+            
+            // Update main background to match
+            document.getElementById('display-title').innerText = 'Bot Recommendations';
+            
+            const chatBody = document.getElementById('chatBody');
+            const card = document.createElement('div');
+            card.style.background = '#1b2228';
+            card.style.border = '1px solid rgba(255,255,255,0.1)';
+            card.style.borderRadius = '12px';
+            card.style.overflow = 'hidden';
+            card.style.marginTop = '10px';
+            card.style.width = '100%';
+            card.style.boxShadow = '0 10px 20px rgba(0,0,0,0.3)';
+            
+            const poster = topResult.poster_path ? 'https://image.tmdb.org/t/p/w500'+topResult.poster_path : 'https://via.placeholder.com/300x450';
+            const title = topResult.title || topResult.name;
+            const rating = topResult.vote_average.toFixed(1);
+            const year = (topResult.release_date || topResult.first_air_date || '').split('-')[0];
+            
+            card.innerHTML = `
+                <div style=" height: 160px; position: relative; background: #000;">
+                    <img src="${poster}" style=" height: 100%; object-fit: cover; opacity: 0.7;">
+                    <div style="position: absolute; bottom: 0; left: 0; right: 0; padding: 15px; background: linear-gradient(transparent, rgba(0,0,0,0.8));">
+                        <div style="font-weight: 800; font-size: 16px; color: white;">${title}</div>
+                        <div style="color: var(--lb-green); font-size: 12px; font-weight: 700;">★ ${rating} | ${year}</div>
+                    </div>
+                </div>
+                <div style="padding: 12px; display: flex; gap: 8px;">
+                    <button onclick="openDetails(${topResult.id}, '${chatState.type || 'movie'}')" style="flex: 1; background: var(--lb-green); color: #000; border: none; padding: 10px; border-radius: 6px; font-weight: 800; cursor: pointer; font-size: 12px;">VIEW DETAILS</button>
+                    <button onclick="startConversation()" style="background: rgba(255,255,255,0.1); color: white; border: none; padding: 10px; border-radius: 6px; cursor: pointer;"><i class="fa-solid fa-rotate-right"></i></button>
+                </div>
+            `;
+            chatBody.appendChild(card);
+            
+            // Ensure scroll happens after DOM update
+            setTimeout(() => {
+                chatBody.scrollTo({ top: chatBody.scrollHeight, behavior: 'smooth' });
+            }, 100);
+        } else {
+            addMessage('bot', 'Strict filters yielded no direct match, but I\'ve fetched the absolute best trending titles for you instead! 🌟');
+            showSection('trending');
+        }
+    }
+
+    async function runExpertSearchAdvanced(releaseGte, releaseLte) {
+        const mood = chatState.mood;
+        const energy = chatState.energy;
+        const genre = chatState.genre || '28';
+        const type = chatState.type || 'movie';
+        
+        let synergyGenres = genre;
+        let minRating = 6.0;
+        let minVotes = type === 'tv' ? 50 : 300;
+
+        // Apply Mood Synergies
+        if (mood === 'Thoughtful' || mood === 'Sad') synergyGenres += ',18';
+        else if (mood === 'Happy') synergyGenres += ',35';
+        else if (mood === 'Scared') synergyGenres += type === 'tv' ? ',9648' : ',53';
+
+        // Apply Energy Synergies
+        if (energy === 'low') minRating += 0.5;
+
+        let baseUrl = `https://api.themoviedb.org/3/discover/${type}?api_key=${API_KEY}&with_genres=${synergyGenres}&vote_average.gte=${minRating}&vote_count.gte=${minVotes}`;
+        
+        if (releaseGte) baseUrl += `&${type === 'movie' ? 'primary_release_date.gte' : 'first_air_date.gte'}=${releaseGte}`;
+        if (releaseLte) baseUrl += `&${type === 'movie' ? 'primary_release_date.lte' : 'first_air_date.lte'}=${releaseLte}`;
+        
+        baseUrl += `&sort_by=popularity.desc`;
+
+        try {
+            let res = await fetch(baseUrl).then(r => r.json());
+            
+            // Fallback Level 1
+            if (!res.results || res.results.length === 0) {
+                let fallbackUrl = `https://api.themoviedb.org/3/discover/${type}?api_key=${API_KEY}&with_genres=${synergyGenres}&vote_count.gte=${minVotes / 2}&sort_by=popularity.desc`;
+                res = await fetch(fallbackUrl).then(r => r.json());
+            }
+
+            // Fallback Level 2
+            if (!res.results || res.results.length === 0) {
+                let lastResortUrl = `https://api.themoviedb.org/3/discover/${type}?api_key=${API_KEY}&with_genres=${genre}&sort_by=popularity.desc&vote_count.gte=10`;
+                res = await fetch(lastResortUrl).then(r => r.json());
+            }
+
+            if (res.results && res.results.length > 0) {
+                // CLEAR AND UPDATE GRID
+                document.getElementById('main-grid').innerHTML = '';
+                renderResults(res.results, type, true);
+                return res.results[0];
+            }
+            return null;
+        } catch (e) { 
+            console.error("Advanced Search Error:", e);
+            return null; 
+        }
+    }
+
+    function addMessage(sender, text) {
+        const chatBody = document.getElementById('chatBody');
+        const msg = document.createElement('div');
+        msg.className = `message ${sender}`;
+        msg.innerHTML = text;
+        chatBody.appendChild(msg);
+        chatBody.scrollTop = chatBody.scrollHeight;
+    }
+
+    function addOptions(options, callback) {
+        const chatBody = document.getElementById('chatBody');
+        const optionsContainer = document.createElement('div');
+        optionsContainer.className = 'chat-options';
+        
+        options.forEach(opt => {
+            const btn = document.createElement('button');
+            btn.className = 'option-btn';
+            btn.innerHTML = opt.label;
+            btn.onclick = () => callback(opt.value, opt.label);
+            optionsContainer.appendChild(btn);
+        });
+        
+        chatBody.appendChild(optionsContainer);
+        chatBody.scrollTop = chatBody.scrollHeight;
+    }
+
+    function showTypingIndicator() {
+        const chatBody = document.getElementById('chatBody');
+        const indicator = document.createElement('div');
+        indicator.className = 'typing-indicator';
+        indicator.id = 'typingIndicator';
+        indicator.innerHTML = '<span></span><span></span><span></span>';
+        chatBody.appendChild(indicator);
+        chatBody.scrollTop = chatBody.scrollHeight;
+    }
+
+    function removeTypingIndicator() {
+        const indicator = document.getElementById('typingIndicator');
+        if (indicator) indicator.remove();
+    }
+    function toggleMobileMenu() {
+        const menu = document.getElementById('mobileMenu');
+        const btn = document.getElementById('hamburgerBtn');
+        menu.classList.toggle('active');
+        btn.classList.toggle('open');
+    }
+
+    // PWA Installation Logic
+    let deferredPrompt;
+    const installBtn = document.getElementById('installBtn');
+    const installBtnMobile = document.getElementById('installBtnMobile');
+
+    // Hide if already installed
+    if (window.matchMedia('(display-mode: standalone)').matches) {
+        if (installBtn) installBtn.style.display = 'none';
+        if (installBtnMobile) installBtnMobile.style.display = 'none';
+    }
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+        // If already in standalone, don't show prompt
+        if (window.matchMedia('(display-mode: standalone)').matches) return;
+        
+        e.preventDefault();
+        deferredPrompt = e;
+        if (installBtn) installBtn.style.display = 'inline-block';
+        if (installBtnMobile) installBtnMobile.style.display = 'block';
+    });
+
+    const handleInstallClick = async () => {
+        if (deferredPrompt) {
+            deferredPrompt.prompt();
+            const { outcome } = await deferredPrompt.userChoice;
+            if (outcome === 'accepted') {
+                if (installBtn) installBtn.style.display = 'none';
+                if (installBtnMobile) installBtnMobile.style.display = 'none';
+            }
+            deferredPrompt = null;
+        }
+    };
+
+    window.addEventListener('appinstalled', (evt) => {
+        if (installBtn) installBtn.style.display = 'none';
+        if (installBtnMobile) installBtnMobile.style.display = 'none';
+        console.log('App was installed');
+    });
+
+    if (installBtn) installBtn.addEventListener('click', handleInstallClick);
+    if (installBtnMobile) installBtnMobile.addEventListener('click', handleInstallClick);
+
+    // Service Worker Registration (Force Update)
+    if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+            const swUrl = './sw.js?v=5';
+            navigator.serviceWorker.register(swUrl)
+                .then(reg => {
+                    console.log('Service Worker registered');
+                    // Check for update
+                    if (reg.active) {
+                        reg.update();
+                    }
+                })
+                .catch(err => console.log('Service Worker registration failed', err));
+        });
+        
+        // Listen for controller change and reload
+        navigator.serviceWorker.addEventListener('controllerchange', () => {
+            window.location.reload();
+        });
+    }
+</script>
+</body>
+</html>

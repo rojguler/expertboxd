@@ -1,0 +1,19 @@
+{
+  "name": "Expertboxd | The Cinema Platform",
+  "short_name": "Expertboxd",
+  "id": "expertboxd-final-v2",
+  "description": "Cinema discovery powered by advanced rule-based AI.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#14181c",
+  "theme_color": "#14181c",
+  "icons": [
+    {
+      "src": "icon.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
